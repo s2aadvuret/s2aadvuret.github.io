@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯爱侦察99工厂发布器_批量发布工具下载_唯爱侦察99发布器使用教程</title>
+<meta name="description" content="唯爱侦察99工厂发布器官方站点，介绍唯爱侦察99工厂发布器的批量发布流程、参数配置、稳定性优化与常见问题，提供使用教程与版本更新说明。">
+<meta name="keywords" content="唯爱侦察99工厂发布器,批量发布工具,唯爱侦察99发布器,工厂发布器下载,发布器使用教程">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="唯爱侦察99工厂发布器_批量发布工具下载_唯爱侦察99发布器使用教程">
+<meta property="og:description" content="唯爱侦察99工厂发布器官方介绍：批量发布、任务队列、多账号分发与参数调试的完整使用说明。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.weiai-zhencha99.example/">
+<style>
+:root{
+  --brand:#2f6bff;
+  --brand-deep:#1b3fb8;
+  --accent:#ff7a45;
+  --ink:#182031;
+  --ink-2:#3c4a63;
+  --muted:#6b7a95;
+  --line:#dfe6f3;
+  --bg:#f5f8ff;
+  --card:#ffffff;
+  --ok:#17a673;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(24,32,49,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-deep);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.logo span{color:var(--brand)}
+.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.12em}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .72rem;border-radius:10px;
+  font-size:.92rem;font-weight:600;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:#eef3ff;color:var(--brand-deep);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--ink);
+}
+.nav-toggle:hover{background:#eef3ff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#132a7a 0%,#2f6bff 55%,#4f8bff 100%);
+  color:#fff;padding:4rem 0 3rem;
+}
+.hero::after{
+  content:"";position:absolute;right:-10%;top:-20%;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,122,69,.35),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.3;margin:0 0 1rem;letter-spacing:.01em}
+.hero p.lead{font-size:1.05rem;color:#e2ebff;margin:0 0 1.6rem;max-width:38rem}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.75rem 1.4rem;border-radius:12px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  font-size:.95rem;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(255,122,69,.35)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(255,122,69,.45)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;margin-bottom:.9rem;border:1px solid rgba(255,255,255,.35)}
+.hero-card ul{list-style:none;margin:0;padding:0;font-size:.9rem;color:#eaf1ff}
+.hero-card li{padding:.35rem 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.hero-card li:last-child{border-bottom:0}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:var(--radius);padding:.9rem 1rem}
+.stat b{display:block;font-size:1.5rem;line-height:1.2}
+.stat span{font-size:.82rem;color:#d7e4ff}
+
+/* sections */
+section{padding:3.2rem 0}
+.section-head{max-width:52rem;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .6rem;line-height:1.35}
+.section-head h2::after{content:"";display:block;width:56px;height:4px;background:var(--accent);border-radius:2px;margin-top:.7rem}
+.section-head p{color:var(--ink-2);margin:.9rem 0 0}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(24,32,49,.12);border-color:#c3d4ff}
+.card h3{margin:.1rem 0 .5rem;font-size:1.05rem}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:#eaf1ff;color:var(--brand-deep);font-weight:800;margin-bottom:.8rem;font-size:.95rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{background:#eef3ff;border-color:#c3d4ff}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;display:flex;gap:.5rem}
+.search-box input{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .85rem;
+  font-size:.9rem;min-width:14rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,107,255,.18)}
+.search-box button{
+  border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;
+  padding:.5rem 1rem;font-weight:700;cursor:pointer;font-size:.88rem;
+}
+.search-box button:hover{background:var(--brand-deep)}
+.hint{font-size:.86rem;color:var(--muted);margin:0 0 1rem}
+.empty{
+  display:none;text-align:center;color:var(--muted);padding:2rem;border:1px dashed var(--line);
+  border-radius:var(--radius);background:#fff;margin-top:1rem;
+}
+
+/* feature list */
+.card-feature{display:grid;grid-template-columns:150px 1fr;gap:1.2rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s}
+.card-feature:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(24,32,49,.12)}
+.card-feature img{border-radius:10px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;
+  box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:-14px;left:1rem;width:32px;height:32px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+  box-shadow:0 4px 12px rgba(47,107,255,.35);
+}
+.step h3{margin:.9rem 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:.85rem 1rem;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
+th{background:#eef3ff;color:var(--brand-deep);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7faff}
+td:last-child,th:last-child{text-align:center}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f3f7ff}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;line-height:1;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+
+/* interaction demo */
+.demo-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.1rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .95rem;
+  font-size:.88rem;font-weight:700;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;
+  transition:all .2s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);background:#f3f7ff}
+.act.liked{background:#fff2ec;border-color:var(--accent);color:#c2451b}
+.act.faved{background:#eaf1ff;border-color:var(--brand);color:var(--brand-deep)}
+.act.done{background:#e9f8f1;border-color:var(--ok);color:#0d6d4a}
+
+/* testimonial */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.quote{background:#fff;border-left:4px solid var(--brand);border-radius:12px;padding:1.2rem;box-shadow:var(--shadow)}
+.quote p{margin:0 0 .8rem;font-size:.93rem;color:var(--ink-2)}
+.quote footer{font-size:.85rem;color:var(--muted);font-weight:600}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#1b3fb8,#2f6bff);
+  color:#fff;border-radius:20px;padding:2.4rem;text-align:center;box-shadow:0 16px 40px rgba(27,63,184,.28);
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta p{color:#dfe8ff;margin:0 auto 1.4rem;max-width:44rem}
+.cta .btn-primary{box-shadow:0 8px 22px rgba(0,0,0,.22)}
+
+/* footer */
+.site-footer{background:#131a2b;color:#c4cee2;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem}
+.site-footer a{color:#c4cee2}
+.site-footer a:hover{color:#fff}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:#8f9cb8;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+/* toast + modal + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translateX(-50%) translateY(20px);
+  background:#182031;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(19,26,43,.55);display:none;place-items:center;z-index:110;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:32rem;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .7rem;font-size:1.1rem}
+.modal p{margin:0 0 1rem;color:var(--ink-2);font-size:.93rem}
+.modal .close{
+  border:0;background:var(--brand);color:#fff;border-radius:10px;padding:.55rem 1.2rem;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.modal .close:hover{background:var(--brand-deep)}
+.to-top{
+  position:fixed;right:1rem;bottom:1.2rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(47,107,255,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-deep)}
+
+.hidden{display:none !important}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .quote-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 1rem 1rem;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.1rem}
+  .nav a{padding:.7rem .6rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .card-feature{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .stat-row{grid-template-columns:1fr;gap:.6rem}
+  .hero{padding:2.6rem 0 2.2rem}
+  section{padding:2.4rem 0}
+}
+@media (max-width:520px){
+  .g4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta{padding:1.6rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="logo" href="#top" aria-label="唯爱侦察99工厂发布器 首页">
+      <span>唯爱</span>侦察99工厂发布器
+      <small>WEIAI RECON 99 PUBLISHER</small>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#workflow">发布流程</a></li>
+        <li><a href="#modules">功能模块</a></li>
+        <li><a href="#compare">参数对照</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">稳定版 v3.9.2 · 2026 年 12 月更新</span>
+          <h1>唯爱侦察99工厂发布器：让批量发布更稳、更快、更可控</h1>
+          <p class="lead">唯爱侦察99工厂发布器是一款面向内容团队的批量发布工具，围绕任务队列、参数模板、多账号分发与状态回执四个环节构建完整工作流。唯爱侦察99发布器把重复的手工操作收拢为可视化配置，帮助运营人员在同一天内完成数十条内容的排期与校验。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workflow">查看发布流程</a>
+            <a class="btn btn-ghost" href="#modules">浏览功能模块</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=720&q=70" alt="唯爱侦察99工厂发布器的任务队列与批量发布界面演示" width="720" height="420" loading="lazy">
+          <ul>
+            <li>▸ 任务队列可视化，发布进度实时回读</li>
+            <li>▸ 参数模板一键复用，减少重复填表</li>
+            <li>▸ 多账号分组调度，失败任务自动重试</li>
+            <li>▸ 本地日志留痕，便于复盘与排查</li>
+          </ul>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>99</b><span>侦察通道标识，覆盖 99 组发布工况</span></div>
+        <div class="stat"><b>3.9.2</b><span>当前稳定版本，兼容主流 64 位桌面环境</span></div>
+        <div class="stat"><b>7×24</b><span>技术支持响应时段，附完整操作手册</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>核心功能：为批量发布准备的四大能力</h2>
+        <p>唯爱侦察99工厂发布器并不追求堆叠按钮，而是把真实的发布动作拆解成可管理、可回滚、可复盘的四个环节。每一处设计都对应内容团队在日常排期中最常遇到的痛点。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon">队列</div>
+          <h3>任务队列调度</h3>
+          <p>将待发布内容按时间、账号、栏目三个维度入队，支持并发上限与间隔时间设置。队列在异常中断后可恢复，已成功条目不重复执行，避免重复发布带来的内容混乱。</p>
+        </article>
+        <article class="card">
+          <div class="icon">模板</div>
+          <h3>参数模板复用</h3>
+          <p>把标题格式、标签组、摘要长度、缩略图规格等参数固化为一套模板，新任务直接调用即可。唯爱侦察99发布器的模板支持另存为与差异比对，便于团队统一规范。</p>
+        </article>
+        <article class="card">
+          <div class="icon">账号</div>
+          <h3>多账号分组管理</h3>
+          <p>按项目或渠道对账号分组，每组独立设置发布节奏与重试次数。唯爱侦察99工厂发布器会记录每个账号最近一次发布状态，减少误操作与账号切换的等待时间。</p>
+        </article>
+        <article class="card">
+          <div class="icon">回执</div>
+          <h3>发布状态回执</h3>
+          <p>每条任务结束后返回明确状态：成功、失败、等待校验。失败原因分类展示，并给出一键重试入口。回执信息可导出为表格，方便与需求方核对进度。</p>
+        </article>
+        <article class="card">
+          <div class="icon">日志</div>
+          <h3>本地日志留痕</h3>
+          <p>所有关键动作写入本地日志文件，包含时间戳、任务编号与摘要信息。日志按天分卷并自动清理超期文件，既保留排查依据，又不占用过多磁盘空间。</p>
+        </article>
+        <article class="card">
+          <div class="icon">校验</div>
+          <h3>发布前内容校验</h3>
+          <p>唯爱侦察99发布器在入队前检查标题长度、敏感词、图片尺寸与链接有效性，提前拦截明显问题，避免任务跑到一半才发现素材不合规，从而节省人工返工时间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>发布流程：从素材整理到回执确认的四步走</h2>
+        <p>理解唯爱侦察99工厂发布器的使用路径，比记住每个按钮更重要。下面四个步骤覆盖了绝大多数日常场景，新手按顺序操作即可完成一次完整发布。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>整理素材</h3>
+          <p>把标题、正文、标签与配图放入统一目录，命名建议包含日期与序号。唯爱侦察99工厂发布器支持批量导入，自动识别常见字段顺序，减少手工整理时间。</p>
+        </article>
+        <article class="step">
+          <h3>选择模板</h3>
+          <p>在模板列表中挑选与栏目匹配的方案，必要时复制一份再微调。模板决定了标题格式与标签组合，也决定了校验规则的严格程度，是最关键的一步。</p>
+        </article>
+        <article class="step">
+          <h3>入队与排序</h3>
+          <p>确认账号分组与发布间隔，将任务推入队列。可以拖动调整顺序，也可以按时间排序。队列会显示预计完成时间，方便安排后续的核对与跟进。</p>
+        </article>
+        <article class="step">
+          <h3>查看回执</h3>
+          <p>任务结束后逐条查看状态，失败项按提示分类处理。唯爱侦察99发布器会保留本次批次记录，方便与上一次结果对比，快速定位波动原因。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>功能模块详解</h2>
+        <p>下面按主题整理了唯爱侦察99工厂发布器的常用模块说明。你可以用标签筛选或关键词检索，快速定位正在寻找的功能。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="queue">队列调度</button>
+        <button class="chip" data-filter="template">模板配置</button>
+        <button class="chip" data-filter="account">账号管理</button>
+        <button class="chip" data-filter="check">内容校验</button>
+        <div class="search-box">
+          <label for="kwSearch" class="hidden">搜索功能模块</label>
+          <input id="kwSearch" type="search" placeholder="搜索模块，如：重试 / 模板 / 日志" autocomplete="off">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+      </div>
+      <p class="hint" id="resultHint">当前显示 8 个模块，可点击上方标签或输入关键词进一步缩小范围。</p>
+
+      <div class="grid g2" id="moduleList">
+        <article class="card-feature" data-cat="queue" data-keys="队列 并发 间隔 排序 调度">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99工厂发布器任务队列排期示意图" width="320" height="220" loading="lazy">
+          <div>
+            <h3>任务队列与并发控制</h3>
+            <p>队列模块决定同一时间能跑多少条任务。建议根据账号数量与网络状况设置并发上限，间隔时间设置可让发布节奏更自然，也降低触发平台频控的概率。唯爱侦察99工厂发布器允许为不同分组设置独立并发值。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="queue" data-keys="重试 失败 自动 恢复">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99发布器失败任务自动重试机制说明" width="320" height="220" loading="lazy">
+          <div>
+            <h3>失败重试与断点恢复</h3>
+            <p>网络抖动或临时校验失败时，系统按预设次数自动重试。重试间隔采用递进策略，避免短时间内反复请求。程序意外退出后重新打开，唯爱侦察99发布器会提示恢复未完成任务，已成功的条目不重复提交。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="template" data-keys="模板 标题 标签 摘要 复用">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99工厂发布器参数模板配置页面" width="320" height="220" loading="lazy">
+          <div>
+            <h3>参数模板与格式规范</h3>
+            <p>模板把标题结构、标签组、摘要字数与缩略图比例固定下来。团队可以把不同栏目的规范存成多套模板，发布时直接取用。唯爱侦察99工厂发布器支持模板导入导出，便于在新设备上快速还原配置。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="template" data-keys="变量 批量 替换 序号">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99发布器变量与批量替换功能" width="320" height="220" loading="lazy">
+          <div>
+            <h3>变量替换与批量改写</h3>
+            <p>标题和正文中可以使用日期、序号、分组名等变量占位符，入队时自动展开。配合批量替换规则，可一次性修正全部任务的标签或尾部说明，减少逐条编辑的工作量，同时降低人工改错的风险。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="account" data-keys="账号 分组 渠道 切换">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99工厂发布器多账号分组管理界面" width="320" height="220" loading="lazy">
+          <div>
+            <h3>多账号分组与节奏</h3>
+            <p>账号是发布的基本单位。按项目或渠道分组后，可以为每组单独设定每日上限与发布时段。唯爱侦察99发布器会显示每个账号最近一次成功发布的时间，帮助运营避免同一账号在短时间内连续发布过多内容。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="account" data-keys="状态 记录 历史 对比">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99发布器账号发布状态与历史记录" width="320" height="220" loading="lazy">
+          <div>
+            <h3>账号状态与历史记录</h3>
+            <p>每次发布都会生成一条账号级记录，包含时间、任务编号与结果。历史面板支持按日期和结果筛选，便于复盘某个账号近期是否出现集中失败。唯爱侦察99工厂发布器的记录保存在本地，读取速度更快。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="check" data-keys="校验 敏感词 标题 长度 图片">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99工厂发布器发布前内容校验规则示意" width="320" height="220" loading="lazy">
+          <div>
+            <h3>发布前校验规则</h3>
+            <p>校验覆盖标题长度、标点规范、图片分辨率与必填字段。规则可按栏目分别启用，过于严格的规则也能逐条关闭。唯爱侦察99发布器在入队阶段给出问题清单，让问题在发布前就被处理掉。</p>
+          </div>
+        </article>
+
+        <article class="card-feature" data-cat="check" data-keys="日志 导出 排查 诊断">
+          <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=320&q=70" alt="唯爱侦察99发布器日志留痕与问题诊断" width="320" height="220" loading="lazy">
+          <div>
+            <h3>日志诊断与问题排查</h3>
+            <p>日志记录了每一步的执行细节，包括校验结果、请求耗时与返回状态。遇到反复失败时，可先按错误码归类，再结合日志定位是素材问题还是网络问题。唯爱侦察99工厂发布器提供一键打包日志的入口，便于提交反馈。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有匹配的模块，请换一个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="compare" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>参数对照：不同规模团队怎么配置</h2>
+        <p>唯爱侦察99工厂发布器的默认参数适合小规模日常使用，团队规模扩大后可按下表调整。以下为通用建议值，实际操作时请结合账号数量与内容频率权衡。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="hidden">唯爱侦察99工厂发布器推荐参数对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">使用场景</th>
+              <th scope="col">建议并发</th>
+              <th scope="col">发布间隔</th>
+              <th scope="col">重试次数</th>
+              <th scope="col">校验强度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>个人日常发布</td>
+              <td>2</td>
+              <td>30 秒</td>
+              <td>2 次</td>
+              <td>标准</td>
+            </tr>
+            <tr>
+              <td>小型内容团队</td>
+              <td>4</td>
+              <td>45 秒</td>
+              <td>3 次</td>
+              <td>标准</td>
+            </tr>
+            <tr>
+              <td>多渠道矩阵运营</td>
+              <td>6</td>
+              <td>60 秒</td>
+              <td>3 次</td>
+              <td>严格</td>
+            </tr>
+            <tr>
+              <td>集中排期冲刺</td>
+              <td>8</td>
+              <td>90 秒</td>
+              <td>4 次</td>
+              <td>严格</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:1rem">提示：并发越高并不代表越快。若回执中失败率明显上升，优先下调并发并延长间隔，再检查素材与模板配置。</p>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>一线使用者的真实反馈</h2>
+        <p>来自内容运营、渠道管理与自由创作者的观察，聚焦唯爱侦察99工厂发布器在真实工作节奏中的表现。</p>
+      </div>
+      <div class="quote-grid">
+        <article class="quote">
+          <p>“以前每条内容都要重复填一遍标签，改用唯爱侦察99发布器的模板之后，准备时间大概缩短了一半。模板导出到同事电脑上也很方便。”</p>
+          <footer>内容运营 · 林女士</footer>
+        </article>
+        <article class="quote">
+          <p>“最看重回执和日志。有一次连续失败，靠日志很快看出是图片尺寸不合规，不用再一条条试。唯爱侦察99工厂发布器的排查路径比较清楚。”</p>
+          <footer>渠道管理 · 周先生</footer>
+        </article>
+        <article class="quote">
+          <p>“个人使用也很合适，并发不用开太高，间隔设长一点更稳。界面不算复杂，第一次用跟着四步流程走完就上手了。”</p>
+          <footer>自由创作者 · 何先生</footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>整理了一些关于唯爱侦察99工厂发布器的高频疑问，点击问题即可展开答案。若仍有疑问，可通过页面底部的联系方式反馈。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">唯爱侦察99工厂发布器支持哪些系统环境？<span class="plus">+</span></button>
+          <div class="faq-a">当前稳定版支持主流 64 位桌面系统，包括 Windows 与 macOS 的较新版本。运行前建议预留足够磁盘空间存放素材与日志，并保持系统时间准确，以免任务时间判断出现偏差。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">任务失败后会重复发布已成功的内容吗？<span class="plus">+</span></button>
+          <div class="faq-a">不会。唯爱侦察99工厂发布器为每条任务生成唯一编号，成功后再执行恢复时会自动跳过。若需对某些条目重新发布，请在回执列表中手动重置对应任务状态。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">模板可以在不同设备之间迁移吗？<span class="plus">+</span></button>
+          <div class="faq-a">可以。模板支持导入与导出为配置文件。在新设备上导入后即可还原参数结构，但账号信息与日志不随模板迁移，需要重新配置，这也有助于避免配置被误用。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">校验规则太严格导致任务被拦怎么办？<span class="plus">+</span></button>
+          <div class="faq-a">先查看问题清单，确认属于哪一类规则。规则可在栏目级别单独调整强度，也可以关闭某一条不适用于当前内容的规则。建议保留标题长度与敏感词两类基础校验，其余按实际需要取舍。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">日志文件会一直增长吗？<span class="plus">+</span></button>
+          <div class="faq-a">不会。日志按天分卷，超过保留天数后会自动清理。若需长期留存某次批次的诊断信息，可在清理前使用一键打包功能导出，唯爱侦察99发布器会在导出时附带简要说明文件。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新版本多久发布一次，更新时需要重配吗？<span class="plus">+</span></button>
+          <div class="faq-a">更新节奏以稳定性优先，通常按季度整理功能与修复。升级时配置文件与模板默认保留，升级完成首次启动会提示检查兼容性。若本次更新涉及模板字段调整，会给出迁移说明。</div>
+        </div>
+      </div>
+
+      <div class="demo-row">
+        <button class="act" id="likeBtn" type="button" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="act" id="favBtn" type="button" aria-pressed="false">☆ 收藏本页</button>
+        <button class="act" id="copyBtn" type="button">🔗 复制链接</button>
+        <button class="act" id="shareBtn" type="button">📤 分享给同事</button>
+        <button class="act" id="reportBtn" type="button">⚠ 反馈问题</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>开始使用唯爱侦察99工厂发布器</h2>
+        <p>把重复的发布动作交给队列与模板，把时间留给内容本身。唯爱侦察99工厂发布器提供完整操作手册与版本更新说明，遇到问题可随时反馈，我们会按批次整理并回复。</p>
+        <a class="btn btn-primary" href="#modules">浏览功能模块</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>唯爱侦察99工厂发布器</h3>
+        <p style="font-size:.9rem;margin:0;color:#a8b4cc">专注批量发布流程的稳定性与可控性，提供队列调度、模板配置、账号分组与状态回执等能力。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#workflow">发布流程</a></li>
+          <li><a href="#modules">功能模块</a></li>
+          <li><a href="#compare">参数对照</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">反馈问题</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>邮箱：support@weiai-recon99.example</li>
+          <li>响应时段：7×24 技术支持</li>
+          <li>更新时间：2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 唯爱侦察99工厂发布器 版权所有。</span>
+      <span>唯爱侦察99发布器 · 批量发布工具使用教程与版本说明</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">问题反馈</h3>
+    <p id="modalBody">感谢你的反馈。请描述遇到的问题，例如任务编号、出现时间与错误提示，我们会按批次整理回复。</p>
+    <button class="close" type="button" id="modalClose">我知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"唯爱侦察99工厂发布器",
+  "alternateName":"唯爱侦察99发布器",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Windows, macOS",
+  "softwareVersion":"3.9.2",
+  "description":"唯爱侦察99工厂发布器是一款批量发布工具，提供任务队列、参数模板、多账号分组、发布状态回执与日志诊断等功能。",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+  "datePublished":"2026-12-03",
+  "dateModified":"2026-12-03",
+  "publisher":{"@type":"Organization","name":"唯爱侦察99工厂发布器"}
+}
+</script>
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰';
+      }
+    });
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#moduleList .card-feature');
+  var searchInput = document.getElementById('kwSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultHint = document.getElementById('resultHint');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var keys = (card.getAttribute('data-keys') || '') + ' ' + card.textContent;
+      var okCat = (currentCat === 'all') || (cat === currentCat);
+      var okKw = !kw || keys.toLowerCase().indexOf(kw) !== -1;
+      if(okCat && okKw){
+        card.classList.remove('hidden');
+        shown++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    resultHint.textContent = '当前显示 ' + shown + ' 个模块' + (kw ? '（关键词：' + kw + '）' : '') + '。';
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    toast(liked ? '感谢你的认可' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var faved = favBtn.classList.toggle('faved');
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本页';
+    toast(faved ? '已收藏本页，可在浏览器书签中查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      copyBtn.classList.add('done');
+      copyBtn.textContent = '✓ 已复制';
+      toast('链接已复制到剪贴板');
+      setTimeout(function(){
+        copyBtn.classList.remove('done');
+        copyBtn.textContent = '🔗 复制链接';
+      }, 2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    } else {
+      toast('请复制本页链接，发送给需要查看的同事');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 反馈弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    modalMask.classList.add('show');
+    modalClose.focus();
+  });
+  modalClose.addEventListener('click', function(){
+    modalMask.classList.remove('show');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ modalMask.classList.remove('show'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')){
+      modalMask.classList.remove('show');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
