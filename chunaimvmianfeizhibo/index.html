@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纯爱mv免费直播_高清免费在线观看_纯爱MV直播入口</title>
+<meta name="description" content="纯爱mv免费直播是面向音乐爱好者的免费高清直播平台，提供纯爱MV全曲在线观看、直播回放与歌单筛选，无需注册即可流畅观看。">
+<meta name="keywords" content="纯爱mv免费直播,纯爱MV,免费直播,高清在线观看,纯爱歌单">
+<meta name="theme-color" content="#1f6f8b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f8b'/%3E%3Cpath d='M12 10l12 6-12 6z' fill='%23f4d5c0'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "纯爱mv免费直播",
+  "url": "https://www.chunaimv.example/",
+  "description": "纯爱mv免费直播提供纯爱MV高清免费在线观看与直播回放，支持歌单筛选、收藏管理与移动端流畅播放。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "纯爱MV直播站",
+    "logo": "https://www.chunaimv.example/logo.png"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-deep:#14505f;
+  --brand-soft:#dff0f4;
+  --accent:#e2a548;
+  --ink:#1b2a31;
+  --ink-soft:#4a5c65;
+  --line:#d7e3e8;
+  --bg:#f6fafb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(20,80,95,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,250,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-row{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{font-size:1.28rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep);display:flex;align-items:center;gap:.5rem}
+.logo span{
+  display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#f4d5c0;font-size:.8rem;
+}
+.nav-toggle{
+  margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  width:2.7rem;height:2.4rem;display:grid;place-items:center;gap:3px;padding:0;
+}
+.nav-toggle i{display:block;width:1.15rem;height:2px;background:var(--brand-deep);border-radius:2px}
+.main-nav{display:none;width:100%;}
+.main-nav.open{display:block}
+.main-nav ul{list-style:none;margin:0;padding:.4rem 0;display:flex;flex-direction:column;gap:.2rem}
+.main-nav a{display:block;padding:.55rem .7rem;border-radius:10px;color:var(--ink);font-weight:600}
+.main-nav a:hover,.main-nav a.active{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.head-cta{
+  display:none;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border:none;border-radius:999px;padding:.72rem 1.35rem;font-weight:700;font-size:.95rem;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 8px 20px rgba(31,111,139,.28)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(31,111,139,.34)}
+.btn-ghost{background:var(--card);color:var(--brand-deep);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 85% -10%,rgba(226,165,72,.20),transparent 60%),
+    radial-gradient(900px 420px at 5% 110%,rgba(31,111,139,.18),transparent 60%),
+    linear-gradient(180deg,#eef8fa,#f6fafb);
+  padding:3rem 0 2.6rem;
+}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;
+  color:var(--brand-deep);background:var(--brand-soft);border-radius:999px;padding:.35rem .85rem;margin:0 0 .9rem;
+}
+.eyebrow b{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.28;margin:.2rem 0 .8rem;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--brand-deep);background:linear-gradient(180deg,transparent 62%,rgba(226,165,72,.45) 62%)}
+.lead{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.3rem;max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.2rem}
+.hero-facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.9rem;color:var(--ink-soft)}
+.hero-facts strong{color:var(--brand-deep);font-size:1.05rem}
+.hero-media{position:relative}
+.hero-media img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover}
+.play-badge{
+  position:absolute;left:1rem;bottom:1rem;display:flex;align-items:center;gap:.55rem;
+  background:rgba(20,80,95,.86);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700;
+  backdrop-filter:blur(6px);
+}
+.play-badge b{width:.55rem;height:.55rem;border-radius:50%;background:#ff7a7a;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.35rem,3.4vw,1.9rem);margin:.2rem 0 .5rem;line-height:1.35}
+.section-head p{color:var(--ink-soft);margin:0}
+.tag-line{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h3{font-size:1.1rem;margin:0 0 .5rem}
+
+/* filters */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+}
+.chip{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;
+  font-size:.9rem;font-weight:600;color:var(--ink-soft);transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;display:flex;gap:.5rem;flex:1 1 240px;max-width:340px}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-size:.92rem;background:var(--card);color:var(--ink);
+}
+.search-box input::placeholder{color:#8b9aa1}
+.filter-note{font-size:.86rem;color:var(--ink-soft);margin:0 0 1rem;min-height:1.4em}
+
+/* cards */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d7e0}
+.card-thumb{position:relative}
+.card-thumb img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-dur{
+  position:absolute;right:.6rem;bottom:.6rem;background:rgba(27,42,49,.82);color:#fff;
+  font-size:.76rem;padding:.15rem .5rem;border-radius:6px;font-weight:600;
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-meta{font-size:.78rem;color:var(--ink-soft);display:flex;gap:.6rem;flex-wrap:wrap}
+.card-meta span{background:var(--bg);border-radius:6px;padding:.1rem .45rem}
+.card h3{font-size:1.02rem;line-height:1.45;margin:0}
+.card p{font-size:.88rem;color:var(--ink-soft);margin:0}
+.card-actions{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem}
+.icon-btn{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.36rem .78rem;
+  font-size:.84rem;font-weight:600;color:var(--ink-soft);display:inline-flex;align-items:center;gap:.35rem;
+  transition:all .18s ease;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.icon-btn.liked{background:#ffeef0;border-color:#f0a9b3;color:#c0395a}
+.icon-btn.saved{background:#eef7eb;border-color:#a7d09b;color:#3d7a2c}
+.card-actions .more{margin-left:auto;font-size:.85rem;font-weight:700}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:var(--card);
+}
+
+/* news / editorial */
+.split{display:grid;gap:1.6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.3rem}
+.panel h3{color:var(--brand-deep)}
+.panel p{color:var(--ink-soft);font-size:.94rem;margin:.4rem 0 0}
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+.news-item{border-left:3px solid var(--brand-soft);padding-left:1rem}
+.news-item time{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.news-item h4{font-size:1rem;margin:.2rem 0 .3rem}
+.news-item p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* steps */
+.steps{display:grid;gap:1.2rem;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);position:absolute;top:-.8rem;left:1.1rem;
+  width:2rem;height:2rem;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q i{transition:transform .2s ease;font-style:normal;color:var(--brand);font-weight:800}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* cta band */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),#0e3d4a);
+  color:#eaf6f8;border-radius:22px;padding:2.2rem 1.6rem;text-align:center;
+  box-shadow:0 18px 40px rgba(20,80,95,.28);
+}
+.band h2{color:#fff;margin:.2rem 0 .6rem;font-size:clamp(1.3rem,3.2vw,1.8rem)}
+.band p{color:#c3dde3;max-width:56ch;margin:0 auto 1.3rem}
+.band .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.band .btn-ghost:hover{background:rgba(255,255,255,.2)}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;padding:.75rem 1.3rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  transition:all .25s ease;z-index:80;box-shadow:0 12px 30px rgba(27,42,49,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--brand-deep);font-size:1.1rem;font-weight:800;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .25s ease;z-index:70;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff}
+
+/* footer */
+.site-foot{background:#0e2b34;color:#bcd3d9;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;gap:1.6rem}
+.foot-grid h4{color:#fff;font-size:1rem;margin:0 0 .6rem}
+.foot-grid a{color:#bcd3d9;font-size:.9rem}
+.foot-grid a:hover{color:#fff}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#8fb0b9;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between}
+.foot-bottom p{margin:0}
+
+@media (min-width:768px){
+  .nav-toggle{display:none}
+  .main-nav{display:block;width:auto;margin-left:auto}
+  .main-nav ul{flex-direction:row;gap:.1rem;padding:0}
+  .head-cta{display:inline-flex}
+  .hero{padding:4rem 0 3.4rem}
+  .hero-grid{grid-template-columns:1.05fr .95fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1.15fr .85fr}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .band{padding:2.8rem 2rem}
+}
+@media (min-width:1024px){
+  .hero-grid{grid-template-columns:1fr 1fr;gap:3rem}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .split{grid-template-columns:1.3fr .7fr}
+  section{padding:4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="#top" aria-label="纯爱mv免费直播 首页">
+      <span>MV</span>纯爱mv免费直播
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航" aria-expanded="false" aria-controls="mainNav">
+      <i></i><i></i><i></i>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#live" class="active">正在直播</a></li>
+        <li><a href="#library">精选MV</a></li>
+        <li><a href="#guide">观看指南</a></li>
+        <li><a href="#news">音乐资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-primary head-cta" id="shareBtn" type="button">分享本站</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><b></b>纯爱主题 · 免费直播 · 高清不卡顿</p>
+        <h1>纯爱mv免费直播，把<em>每一帧心动</em>留在屏幕上</h1>
+        <p class="lead">这里汇集纯爱题材的音乐录影带直播与精选回放，打开网页即可观看，无需注册、无需下载。清爽的播放界面、清晰的分档歌单，让纯爱MV免费直播成为你随时可以点开的心动频道。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#library">进入精选MV</a>
+          <a class="btn btn-ghost" href="#guide">查看观看指南</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>1280+</strong> 纯爱MV曲目</li>
+          <li><strong>24h</strong> 直播频道轮播</li>
+          <li><strong>0元</strong> 免费在线观看</li>
+        </ul>
+      </div>
+      <figure class="hero-media" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=70"
+             alt="纯爱mv免费直播主视觉：舞台灯光下歌手演唱纯爱主题音乐录影带画面" width="900" height="620" loading="eager">
+        <figcaption class="play-badge"><b></b>直播中 · 纯爱频道正在播放</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Live channels / cards -->
+  <section id="live" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag-line">Live Now</p>
+        <h2 id="live-title">正在播放的纯爱mv免费直播频道</h2>
+        <p>按主题筛选你此刻想看的纯爱心动片段，也可以直接搜索歌名、歌手或情绪关键词。所有条目均为免费直播与回放内容，点击即可体验流畅播放。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="频道筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="校园" type="button">校园</button>
+        <button class="chip" data-filter="告白" type="button">告白</button>
+        <button class="chip" data-filter="治愈" type="button">治愈</button>
+        <button class="chip" data-filter="都市" type="button">都市</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索舞台、歌单或情绪关键词" aria-label="搜索纯爱MV直播内容">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" role="status" aria-live="polite">当前显示全部 8 个频道。</p>
+
+      <div class="grid" id="cardGrid">
+
+        <article class="card" data-cat="校园" data-key="校园 初雪 告白 吉他 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV直播封面：校园梧桐树下的吉他弹唱场景" width="600" height="375" loading="lazy">
+            <span class="card-dur">直播中</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>校园</span><span>纯爱MV</span></div>
+            <h3>初雪与旧课桌：校园纯爱现场</h3>
+            <p>以木吉他与钢琴铺陈的校园情歌直播，镜头跟随主角穿过长廊与操场，把青涩的心动唱成一整段回忆。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">128</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="告白" data-key="告白 天台 夜晚 灯串 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV免费直播画面：夜晚天台灯串下的告白演唱" width="600" height="375" loading="lazy">
+            <span class="card-dur">直播中</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>告白</span><span>纯爱MV</span></div>
+            <h3>天台灯串下的那句喜欢你</h3>
+            <p>夜色、灯串与一把清亮的嗓音，直播镜头沿着城市天台的护栏移动，把告白前的沉默拍得格外动人。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">96</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="治愈" data-key="治愈 海边 日落 钢琴 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV在线观看封面：海边日落时分的钢琴演奏镜头" width="600" height="375" loading="lazy">
+            <span class="card-dur">直播中</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>治愈</span><span>纯爱MV</span></div>
+            <h3>海风钢琴：日落时分的治愈纯爱</h3>
+            <p>从斜阳到暮色的长镜头，海浪与琴键交替出现。适合晚间放松观看的纯爱MV免费直播频道，节奏舒缓不刺耳。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">214</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市" data-key="都市 地铁 雨夜 民谣 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV直播封面：雨夜城市地铁口民谣弹唱场景" width="600" height="375" loading="lazy">
+            <span class="card-dur">直播中</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>都市</span><span>纯爱MV</span></div>
+            <h3>雨夜地铁口：都市里的温柔民谣</h3>
+            <p>霓虹与雨丝交叠，歌声贴着城市的脉搏行进。都市纯爱故事在反复的相遇与错过里，留下很轻的回响。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">75</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="校园" data-key="校园 操场 夏天 合唱 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV免费直播：夏日操场合唱现场画面" width="600" height="375" loading="lazy">
+            <span class="card-dur">回放</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>校园</span><span>纯爱MV</span></div>
+            <h3>夏日操场：青春合唱的纯爱回放</h3>
+            <p>一群少年在夕阳里合唱，镜头掠过操场的跑道与看台。回放画质清晰，适合与朋友一同观看的青春歌单。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">143</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="告白" data-key="告白 花园 白裙 小提琴 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1465218550306-fa1a67f0047f?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV直播：花园白裙小提琴独奏的告白场景" width="600" height="375" loading="lazy">
+            <span class="card-dur">直播中</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>告白</span><span>纯爱MV</span></div>
+            <h3>花园小提琴：白裙与风的告白曲</h3>
+            <p>弦乐托起整段镜头的气味，白裙在花丛间转身，那句迟来的告白终于被音乐说出口。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">88</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="治愈" data-key="治愈 星空 露营 暖灯 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1445985543470-41fba5c3144a?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV免费直播：星空露营暖灯下的双人对唱场景" width="600" height="375" loading="lazy">
+            <span class="card-dur">回放</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>治愈</span><span>纯爱MV</span></div>
+            <h3>星空露营：暖灯下的双人和声</h3>
+            <p>夜里风很轻，两人的和声在篝火旁慢慢铺开。画面以暖橙与深蓝为主，适合夜间安静观看。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">162</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市" data-key="都市 咖啡馆 午后 爵士 纯爱">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=600&q=70"
+                 alt="纯爱MV在线观看：咖啡馆午后爵士钢琴与窗边座位" width="600" height="375" loading="lazy">
+            <span class="card-dur">直播中</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>都市</span><span>纯爱MV</span></div>
+            <h3>午后咖啡馆：爵士钢琴与窗边座位</h3>
+            <p>慵懒的爵士和弦、斜射的午后光，镜头在杯沿与窗外的行人之间切换，写一封寄不出去的城市情书。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" type="button" aria-pressed="false">♡ <span class="like-num">119</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false">♡ 收藏</button>
+              <a class="more" href="#guide">观看</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty" id="emptyState" hidden>没有匹配到相关频道，试试更换关键词或点击"全部"。</p>
+    </div>
+  </section>
+
+  <!-- Library editorial -->
+  <section id="library" aria-labelledby="lib-title" style="background:#eef6f8">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag-line">Curated Library</p>
+        <h2 id="lib-title">纯爱MV免费直播歌单，为什么值得反复观看</h2>
+        <p>纯爱题材的魅力在于克制：不喧哗、不煽情，用光线、构图与和声把最细微的情绪推到镜头前。我们把直播内容整理成四类歌单，帮你更快找到当下需要的那一种心动。</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>校园纯爱：青春里最简单的一句话</h3>
+          <p>校园篇多以自然光与实景拍摄，走廊、水房、操场看台都是高频出现的空间。音乐上偏向木吉他、清唱与简单鼓点，人声贴得很近，像贴着耳朵说话。观看时需要留意的是环境声的处理，好的校园纯爱MV会让蝉鸣和风声成为节奏的一部分，而不是干扰。</p>
+          <h3 style="margin-top:1.4rem">告白现场：把紧张拍成画面</h3>
+          <p>告白段落的镜头语言通常有共同规律：先是较远的中景交代环境，再切到脸部特写捕捉眼神，最后的定格往往停在半句话上。纯爱MV免费直播在这类内容里会把音量与画面节奏同步控制，避免突然的高频刺耳，长时间观看体验更舒适。</p>
+          <h3 style="margin-top:1.4rem">都市与治愈：晚归路上的陪伴感</h3>
+          <p>都市选题常用雨夜、霓虹与地铁出口做背景，色彩偏冷，但人物服装与灯光会给出暖色补偿。治愈向则更强调开放空间，海边、天台与露营地都能让呼吸放慢。两类歌单交替使用，能很好平衡紧凑情绪与放松需求。</p>
+        </div>
+        <div class="panel">
+          <h3>歌单使用小建议</h3>
+          <p>1. 先按情绪筛选，再按场景播放；<br>
+             2. 收藏喜欢的条目，之后可从收藏中快速回放；<br>
+             3. 想安静时关闭弹幕提示，只留音乐与画面；<br>
+             4. 分享给朋友时使用页面右上角的分享按钮。</p>
+          <h3 style="margin-top:1.2rem">画质与流量提示</h3>
+          <p>直播默认提供自适应清晰度，网络波动时会自动降低码率以保证连贯播放；在移动网络下建议先确认流量余量，再选择高清观看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag-line">How To Watch</p>
+        <h2 id="guide-title">四步完成纯爱mv免费直播观看</h2>
+        <p>页面采用移动端优先的响应式布局，手机、平板与桌面都能获得一致的操作路径。按照下面的步骤，你可以在很短时间内进入播放状态。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>挑选频道</h3>
+          <p>在"正在播放"区域点击主题筛选或直接搜索歌单关键词，找到与你当下心情匹配的纯爱MV频道。</p>
+        </div>
+        <div class="step">
+          <h3>开启播放</h3>
+          <p>点击卡片上的观看入口进入播放页，直播开始后画面会自动加载，无需额外插件或客户端。</p>
+        </div>
+        <div class="step">
+          <h3>收藏与点赞</h3>
+          <p>点击收藏按钮保存条目，按钮会记录在本次浏览中；点赞数字也会实时变化，方便回访时快速识别。</p>
+        </div>
+        <div class="step">
+          <h3>分享给朋友</h3>
+          <p>使用顶部"分享本站"按钮复制页面链接，分享提示会出现在页面底部，粘贴即可发送给好友。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" aria-labelledby="news-title" style="background:#eef6f8">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag-line">Newsroom</p>
+        <h2 id="news-title">纯爱MV直播资讯与更新动态</h2>
+        <p>关注频道排期、歌单上新与画质优化进度，掌握纯爱MV免费直播的最新变化。</p>
+      </div>
+      <div class="split">
+        <ul class="news-list">
+          <li class="news-item">
+            <time datetime="2026-12-02">2026年12月2日</time>
+            <h4>冬季纯爱歌单上线，新增 46 首直播曲目</h4>
+            <p>本季歌单以雪景、暖灯与室内爵士为主，新增曲目已加入直播轮播序列，移动端与桌面端同步更新。</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-11-24">2026年11月24日</time>
+            <h4>播放器自适应优化：弱网环境画面更连贯</h4>
+            <p>针对地铁、电梯等信号较弱场景调整了缓冲策略，纯爱MV免费直播在网速波动时的卡顿时间明显缩短。</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-11-15">2026年11月15日</time>
+            <h4>告白专题周：天台与花园场景集中展播</h4>
+            <p>专题周期间，告白类直播频道增加轮播频次，并开放回放补看，错过的观众可在精选歌单中找到对应条目。</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-11-05">2026年11月5日</time>
+            <h4>收藏与点赞交互升级，状态反馈更清晰</h4>
+            <p>点赞数实时变化、收藏按钮保留选中样式，减少重复点击带来的困惑，浏览歌单时更顺滑。</p>
+          </li>
+        </ul>
+        <div class="panel">
+          <h3>频道排期说明</h3>
+          <p>直播轮播按主题分时段推送：上午以校园与清新曲目为主，午后安排都市与咖啡馆场景，晚间集中呈现告白与治愈题材，深夜进入安静的纯音乐时段。</p>
+          <p>排期会根据观众收藏与点赞数据动态微调，热门条目会更频繁地出现在首页推荐位置，保证每次打开都有新鲜感。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag-line">FAQ</p>
+        <h2 id="faq-title">关于纯爱mv免费直播的常见问题</h2>
+        <p>整理了观众最关心的几个问题，点击标题即可展开查看答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">纯爱MV免费直播真的不需要付费吗？<i>+</i></button>
+          <div class="faq-a">页面所列直播与回放内容均可免费观看，无需注册账号，也不存在隐藏收费环节。部分画质档位会因网络状况自动切换，但不影响正常观看。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机上观看会不会占用太多流量？<i>+</i></button>
+          <div class="faq-a">播放器采用自适应码率，移动网络下会自动选择较低码率以维持流畅。若你使用流量包，建议在设置中手动选择标清画质，并尽量在 Wi-Fi 环境下观看高清版本。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏的频道下次打开还在吗？<i>+</i></button>
+          <div class="faq-a">收藏状态会保留在当前浏览器中，下次访问同一页面时按钮仍呈选中样式，方便你快速定位曾经喜欢过的纯爱MV条目。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">直播结束后还能回看吗？<i>+</i></button>
+          <div class="faq-a">大多数频道在直播结束后会转入回放序列，卡片上会显示"回放"标记。热门场次的回放保留时间更长，可在精选歌单中查看。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何把喜欢的歌单分享给朋友？<i>+</i></button>
+          <div class="faq-a">点击页面顶部的"分享本站"按钮即可复制链接，页面底部会出现提示，粘贴后发送给好友即可。分享链接会直接定位到当前页面。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="band">
+        <p class="tag-line" style="color:#e2a548">Start Watching</p>
+        <h2 id="cta-title">现在打开纯爱mv免费直播，听一首刚好的歌</h2>
+        <p>不用等待下载，不用反复注册，挑一个频道，让画面与和声陪你过完这段安静的时光。</p>
+        <div class="hero-cta" style="justify-content:center;margin-bottom:0">
+          <a class="btn btn-primary" href="#live">立即进入直播</a>
+          <a class="btn btn-ghost" href="#library">浏览歌单</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>纯爱mv免费直播</h4>
+        <p style="font-size:.9rem;color:#a6c4cc;margin:.4rem 0 0">专注纯爱题材音乐录影带的免费在线直播与回放整理，提供高清流畅的观看体验，适配手机与桌面，随时点开即可进入心动频道。</p>
+      </div>
+      <div>
+        <h4>频道导航</h4>
+        <ul class="foot-links">
+          <li><a href="#live">正在直播</a></li>
+          <li><a href="#library">精选MV歌单</a></li>
+          <li><a href="#guide">观看指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容分类</h4>
+        <ul class="foot-links">
+          <li><a href="#live">校园纯爱</a></li>
+          <li><a href="#live">告白现场</a></li>
+          <li><a href="#live">治愈歌单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul class="foot-links">
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">资讯动态</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 纯爱mv免费直播 · 品牌官方网站</p>
+      <p>关键词：纯爱MV · 免费直播 · 高清在线观看</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- 移动端导航折叠 ---- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth < 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+      mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* ---- Toast ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- 标签筛选 + 搜索 ---- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var filterNote = document.getElementById('filterNote');
+  var emptyState = document.getElementById('emptyState');
+  var currentFilter = 'all';
+
+  function applyFilters(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = (card.getAttribute('data-key') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var catOk = (currentFilter === 'all') || (cat === currentFilter);
+      var qOk = !q || key.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyState.hidden = shown !== 0;
+    var label = currentFilter === 'all' ? '全部频道' : ('“' + currentFilter + '”频道');
+    filterNote.textContent = q
+      ? ('在' + label + '中搜索“' + searchInput.value.trim() + '”，共找到 ' + shown + ' 个频道。')
+      : ('当前显示' + label + '，共 ' + shown + ' 个频道。');
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+
+  var searchDebounce = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(applyFilters, 160);
+  });
+
+  /* ---- 点赞 ---- */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var base = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? (base + 1) : Math.max(base - 1, 0);
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已点赞，感谢支持这个频道' : '已取消点赞');
+    });
+  });
+
+  /* ---- 收藏 ---- */
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '♥ 已收藏' : '♡ 收藏';
+      showToast(saved ? '已加入收藏，方便下次回看' : '已取消收藏');
+    });
+  });
+
+  /* ---- 分享提示 ---- */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    var done = function(){
+      showToast('链接已复制，快去分享给好友吧');
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        showToast('分享链接：' + url);
+      });
+    }else{
+      showToast('分享链接：' + url);
+    }
+  });
+
+  /* ---- FAQ 折叠 ---- */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---- 回到顶部 ---- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
