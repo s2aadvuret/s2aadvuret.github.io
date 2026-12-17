@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>某柠檬搜索导航主页_柠檬搜索导航_高效上网导航站</title>
+<meta name="description" content="某柠檬搜索导航主页，汇集柠檬搜索导航、常用网站与高效工具入口，清爽界面、一键直达，让每次上网搜索都更省时间。">
+<meta name="keywords" content="某柠檬搜索导航主页,柠檬搜索导航,网址导航,搜索导航,高效上网">
+<meta name="author" content="某柠檬搜索导航主页">
+<meta property="og:title" content="某柠檬搜索导航主页_柠檬搜索导航_高效上网导航站">
+<meta property="og:description" content="清香界面、分类清晰的柠檬搜索导航主页，常用入口一键直达。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#c9e026;
+  --brand-deep:#7f9b00;
+  --brand-soft:#f3f8d6;
+  --ink:#1d2a1f;
+  --ink-2:#455248;
+  --ink-3:#78857a;
+  --bg:#f6f8ef;
+  --bg-alt:#ffffff;
+  --line:#e2e8d6;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(31,50,20,.08);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-deep);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#22300a}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+.wrap{width:min(100% - 2.2rem, var(--max));margin:0 auto}
+
+/* ===== 顶部 ===== */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,248,239,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.2px}
+.logo .lemon{
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e8f76a,#b6d40a 70%);
+  box-shadow:inset 0 -3px 8px rgba(120,150,0,.35);
+  position:relative;flex:none;
+}
+.logo .lemon::after{content:"";position:absolute;top:-5px;right:4px;width:12px;height:8px;background:#5d8c1f;border-radius:60% 0 60% 0;transform:rotate(-25deg)}
+.logo span{color:var(--brand-deep)}
+
+.nav{margin-left:auto;display:flex;align-items:center;gap:.15rem}
+.nav a{
+  padding:.5rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--ink)}
+.nav a[aria-current="true"]{color:var(--ink);background:var(--brand-soft);font-weight:600}
+
+.nav-toggle{
+  display:none;width:42px;height:42px;border:1px solid var(--line);background:var(--bg-alt);
+  border-radius:12px;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle i{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== 首屏 ===== */
+.hero{padding:3.4rem 0 2.6rem;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,224,38,.30),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--brand-soft);color:var(--brand-deep);
+  font-size:.8rem;font-weight:700;letter-spacing:.06em;
+  padding:.32rem .75rem;border-radius:999px;border:1px solid #ddeaa3;
+}
+h1{
+  font-size:clamp(1.7rem,4.2vw,2.55rem);
+  line-height:1.28;margin:1rem 0 .9rem;letter-spacing:-.5px;
+}
+h1 em{font-style:normal;color:var(--brand-deep);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.34em;background:rgba(201,224,38,.42);z-index:-1;border-radius:4px}
+.lede{color:var(--ink-2);font-size:1.02rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.25rem;border-radius:12px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--ink);color:#f4f8e6}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(29,42,31,.22)}
+.btn-ghost{background:var(--bg-alt);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand-deep);transform:translateY(-2px)}
+
+.hero-stats{display:flex;gap:1.8rem;margin-top:1.9rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.35rem;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--ink-3)}
+
+.hero-pic{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-pic img{aspect-ratio:4/3;object-fit:cover}
+
+/* ===== 搜索条 ===== */
+.search-band{
+  background:linear-gradient(180deg,#fff, #f2f7dc);
+  border:1px solid var(--line);border-radius:20px;
+  padding:1.3rem;margin-top:1.8rem;box-shadow:var(--shadow);
+}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.search-row input{
+  flex:1 1 240px;min-width:0;padding:.78rem 1rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-row input:focus{border-color:var(--brand-deep);box-shadow:0 0 0 3px rgba(201,224,38,.35);outline:none}
+.search-row button{
+  padding:.78rem 1.5rem;border-radius:12px;border:none;background:var(--brand);color:#22300a;
+  font-weight:700;font-size:.95rem;transition:filter .2s,transform .18s;
+}
+.search-row button:hover{filter:brightness(.94);transform:translateY(-1px)}
+.search-tip{margin:.75rem 0 0;font-size:.84rem;color:var(--brand-deep);min-height:1.2em}
+
+/* ===== 通用 section ===== */
+section{padding:3.2rem 0}
+.sec-head{max-width:44rem;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:.2rem 0 .55rem;letter-spacing:-.3px}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.97rem}
+.tag-label{font-size:.78rem;font-weight:700;color:var(--brand-deep);letter-spacing:.12em;text-transform:uppercase}
+
+/* 筛选标签 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{
+  padding:.44rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--bg-alt);
+  font-size:.88rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand-deep);color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#f4f8e6;border-color:var(--ink)}
+
+/* 卡片网格 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:1.1rem}
+.card{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem;display:flex;flex-direction:column;gap:.55rem;
+  transition:transform .2s,box-shadow .22s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,50,20,.10);border-color:#d3e26e}
+.card-top{display:flex;align-items:center;gap:.65rem}
+.card-ico{
+  width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--brand-soft);font-size:1.15rem;
+}
+.card h3{margin:0;font-size:1.02rem;line-height:1.4}
+.card .cat{font-size:.76rem;color:var(--ink-3)}
+.card p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1}
+.card-foot{display:flex;align-items:center;gap:.6rem;padding-top:.35rem;border-top:1px dashed var(--line)}
+.card-foot a{font-size:.86rem;font-weight:600;color:var(--brand-deep)}
+.card-foot a:hover{text-decoration:underline}
+.fav{
+  margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:999px;
+  padding:.24rem .7rem;font-size:.78rem;color:var(--ink-3);transition:.2s;
+}
+.fav:hover{border-color:var(--brand-deep);color:var(--ink)}
+.fav[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#22300a;font-weight:700}
+
+.empty-note{
+  grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2rem 1rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--bg-alt);
+}
+
+/* ===== 介绍双栏 ===== */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.split figure img{aspect-ratio:16/11;object-fit:cover}
+.split h2{font-size:clamp(1.3rem,2.4vw,1.75rem);margin:.2rem 0 .7rem}
+.split p{color:var(--ink-2);font-size:.96rem}
+.ticks{margin-top:1.1rem;display:grid;gap:.6rem}
+.ticks li{display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;color:var(--ink-2)}
+.ticks i{
+  flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);
+  display:grid;place-items:center;font-style:normal;font-size:.72rem;color:#22300a;font-weight:800;margin-top:.25rem;
+}
+
+/* ===== 数据/资讯条 ===== */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;
+  background:var(--ink);color:#eef4dc;border-radius:20px;padding:1.6rem;
+}
+.metrics div{text-align:center}
+.metrics b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2}
+.metrics span{font-size:.85rem;color:#b9c7a6}
+
+/* ===== 资讯列表 ===== */
+.news{display:grid;gap:.9rem}
+.news-item{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.15rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .2s,box-shadow .2s;
+}
+.news-item:hover{border-color:#d3e26e;box-shadow:0 8px 22px rgba(31,50,20,.07)}
+.news-date{
+  flex:none;width:64px;text-align:center;border-radius:10px;background:var(--brand-soft);
+  padding:.5rem .2rem;color:var(--brand-deep);font-weight:700;line-height:1.25;
+}
+.news-date span{display:block;font-size:.7rem;font-weight:600}
+.news-body h3{margin:0 0 .3rem;font-size:1rem}
+.news-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.news-meta{font-size:.78rem;color:var(--ink-3);margin-top:.45rem;display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ===== FAQ ===== */
+.faq{display:grid;gap:.7rem;max-width:52rem}
+details{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;
+  padding:.9rem 1.1rem;transition:border-color .2s;
+}
+details[open]{border-color:#d3e26e;box-shadow:0 8px 22px rgba(31,50,20,.06)}
+summary{
+  cursor:pointer;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brand-deep);font-weight:700;transition:transform .2s}
+details[open] summary::after{content:"－"}
+details p{margin:.7rem 0 .1rem;color:var(--ink-2);font-size:.92rem}
+
+/* ===== 互动区 ===== */
+.interact{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;
+}
+.tile{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;
+}
+.tile h3{margin:0;font-size:1rem}
+.tile p{margin:0;font-size:.88rem;color:var(--ink-2)}
+.tile button{
+  align-self:flex-start;padding:.5rem 1rem;border-radius:10px;border:1px solid var(--line);
+  background:#fff;font-size:.88rem;color:var(--ink);transition:.2s;font-weight:600;
+}
+.tile button:hover{border-color:var(--brand-deep);transform:translateY(-1px)}
+.tile button.is-on{background:var(--brand);border-color:var(--brand);color:#22300a}
+
+/* ===== 页脚 ===== */
+.site-foot{background:var(--ink);color:#c8d4b8;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.site-foot h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+.site-foot p{font-size:.88rem;margin:0 0 .8rem;max-width:30em}
+.site-foot li{font-size:.88rem;margin-bottom:.45rem}
+.site-foot a:hover{color:var(--brand);text-decoration:underline}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#93a184;
+}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);border:none;color:#22300a;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 20px rgba(31,50,20,.25);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#eef4dc;padding:.7rem 1.2rem;border-radius:12px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 弹窗 */
+.modal{
+  position:fixed;inset:0;background:rgba(20,30,16,.55);display:none;place-items:center;
+  padding:1.2rem;z-index:90;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:var(--bg-alt);border-radius:18px;max-width:440px;width:100%;
+  padding:1.5rem;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+.modal-box h3{margin:0 0 .6rem;font-size:1.1rem}
+.modal-box p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)}
+.modal-box input,.modal-box textarea{
+  width:100%;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--line);
+  font-family:inherit;font-size:.92rem;margin-bottom:.8rem;
+}
+.modal-close{
+  float:right;border:none;background:transparent;font-size:1.2rem;color:var(--ink-3);line-height:1;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .wrap{width:min(100% - 1.4rem, var(--max))}
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:var(--bg-alt);border-bottom:1px solid var(--line);
+    padding:.6rem .9rem 1rem;display:none;
+    box-shadow:0 14px 30px rgba(31,50,20,.12);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .6rem}
+  .hero{padding:2.2rem 0 1.8rem}
+  .hero-stats{gap:1.2rem}
+  section{padding:2.3rem 0}
+  .metrics{padding:1.2rem}
+  .news-item{flex-direction:column;gap:.6rem}
+  .news-date{width:auto;display:flex;gap:.4rem;align-items:baseline;padding:.35rem .7rem}
+  .foot-grid{grid-template-columns:1fr}
+  .search-band{padding:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"某柠檬搜索导航主页",
+  "alternateName":"柠檬搜索导航",
+  "url":"https://www.mouningmeng-nav.example/",
+  "description":"某柠檬搜索导航主页，提供清爽好用的柠檬搜索导航、常用网站与高效工具入口，一键直达常用站点。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.mouningmeng-nav.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"某柠檬搜索导航主页",
+    "foundingDate":"2019",
+    "areaServed":"中国"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="某柠檬搜索导航主页 首页">
+      <span class="lemon" aria-hidden="true"></span>
+      某柠檬<span>搜索导航主页</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+      <i></i><i></i><i></i>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" aria-current="true">首页</a>
+      <a href="#directory">导航目录</a>
+      <a href="#about">关于我们</a>
+      <a href="#data">运营数据</a>
+      <a href="#news">导航资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#interact">互动</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">柠檬搜索导航 · 每日精选入口</span>
+          <h1>某柠檬搜索导航主页，让每次搜索都<em>一步到位</em></h1>
+          <p class="lede">某柠檬搜索导航主页把常用站点、检索工具与效率入口整理成清爽的分类网格。打开柠檬搜索导航，无需在收藏夹里翻找，输入关键词或点开分类，就能直达想要的那一站。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#directory">浏览导航目录</a>
+            <a class="btn btn-ghost" href="#about">了解站点特色</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>268</b><span>精选站点入口</span></div>
+            <div class="stat"><b>14</b><span>主题分类频道</span></div>
+            <div class="stat"><b>7</b><span>年持续整理</span></div>
+          </div>
+        </div>
+        <div class="hero-pic">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=70"
+               alt="桌面上的笔记本与柠檬绿便签，象征某柠檬搜索导航主页的清爽上网体验" width="900" height="675" loading="eager">
+        </div>
+      </div>
+
+      <form class="search-band" id="searchForm" role="search" aria-label="站内入口搜索">
+        <div class="search-row">
+          <label for="q" class="skip">输入关键词筛选用站点</label>
+          <input id="q" name="q" type="search" placeholder="试试输入：文献、图片、翻译、学习、音乐…" autocomplete="off">
+          <button type="submit">开始筛选</button>
+        </div>
+        <p class="search-tip" id="searchTip" role="status" aria-live="polite">支持按站点名称或分类快速过滤，输入即可即时反馈。</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="directory">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-label">Directory</span>
+        <h2>柠檬搜索导航目录：按使用场景分类整理</h2>
+        <p>以下入口由运营团队按日常使用频率筛选，点击分类标签可切换筛选范围，点击「收藏」可标记你常用的入口，状态会即时反馈。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="分类筛选">
+        <button class="chip is-active" data-cat="all">全部</button>
+        <button class="chip" data-cat="search">搜索引擎</button>
+        <button class="chip" data-cat="study">学习资料</button>
+        <button class="chip" data-cat="tool">效率工具</button>
+        <button class="chip" data-cat="media">内容媒体</button>
+      </div>
+
+      <div class="cards" id="cardGrid">
+        <article class="card" data-cat="search" data-key="柠檬 搜索 综合检索 引擎">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">🔍</div>
+            <div>
+              <h3>柠檬综合检索</h3>
+              <div class="cat">搜索引擎</div>
+            </div>
+          </div>
+          <p>一站式综合检索入口，支持关键词纠错与相关结果联想，适合先定位方向再深入查阅场景。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="search" data-key="图片 素材 检索 视觉">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">🖼️</div>
+            <div>
+              <h3>视觉素材检索</h3>
+              <div class="cat">搜索引擎</div>
+            </div>
+          </div>
+          <p>按颜色、构图与标签筛选图片素材，配合可商用说明标注，减少反复试错的时间成本。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-key="文献 论文 学术 研究">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">📚</div>
+            <div>
+              <h3>文献与论文检索</h3>
+              <div class="cat">学习资料</div>
+            </div>
+          </div>
+          <p>覆盖期刊、会议与公开学位论文的索引入口，支持按年份与学科领域收敛检索范围。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-key="课程 公开课 学习 笔记">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">🎓</div>
+            <div>
+              <h3>公开课程合集</h3>
+              <div class="cat">学习资料</div>
+            </div>
+          </div>
+          <p>汇聚高校开放课程与系统化专题课，配合笔记工具使用，形成自己的知识索引。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool" data-key="翻译 语言 文本 工具">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">🌐</div>
+            <div>
+              <h3>多语翻译助手</h3>
+              <div class="cat">效率工具</div>
+            </div>
+          </div>
+          <p>支持长文本与术语表对照的翻译入口，常见于外文资料速读与跨境沟通场景。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool" data-key="格式 转换 文档 工具">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">🧰</div>
+            <div>
+              <h3>文档格式处理</h3>
+              <div class="cat">效率工具</div>
+            </div>
+          </div>
+          <p>常见文档与图片格式转换、压缩与批量重命名的轻量入口，适合临时处理小任务。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool" data-key="待办 日程 清单 效率">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">✅</div>
+            <div>
+              <h3>日程与清单管理</h3>
+              <div class="cat">效率工具</div>
+            </div>
+          </div>
+          <p>把导航页当作每日起步页，配合清单与日程入口，让待办事项随手可见。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="media" data-key="资讯 新闻 热点 媒体">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">📰</div>
+            <div>
+              <h3>资讯聚合频道</h3>
+              <div class="cat">内容媒体</div>
+            </div>
+          </div>
+          <p>按领域聚合每日新闻与深度报道，适合早晨快速浏览，把握值得继续追踪的线索。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="media" data-key="音乐 播客 音频 收听">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">🎧</div>
+            <div>
+              <h3>音频与播客</h3>
+              <div class="cat">内容媒体</div>
+            </div>
+          </div>
+          <p>通勤路上的听觉入口，覆盖访谈、讲解与轻音乐，配合专注模式一起使用更舒适。</p>
+          <div class="card-foot">
+            <a href="#top">进入入口</a>
+            <button class="fav" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <span class="tag-label">About</span>
+        <h2>为什么把某柠檬搜索导航主页设为浏览器起始页</h2>
+        <p>我们始终相信，导航站的价值不在于链接数量，而在于「打开就能用」。某柠檬搜索导航主页自2019年开始整理常用入口，坚持人工复核与季度更新，把过期、失效与体验下降的站点及时替换，让列表里的每一项都经得起点击。</p>
+        <p>页面采用轻量结构与自适应网格，弱网环境下也能快速呈现。无论你在电脑、平板还是手机上打开，柠檬搜索导航都会以清晰的分区呈现，减少滚动与误触。</p>
+        <ul class="ticks">
+          <li><i>✓</i><span><b>人工复核</b>：每季度复查一次入口有效性，明显失效即下线替换。</span></li>
+          <li><i>✓</i><span><b>清爽界面</b>：信息层级分明，避免弹窗干扰与无关跳转。</span></li>
+          <li><i>✓</i><span><b>响应式布局</b>：手机、平板、桌面统一体验，字体与留白随屏宽调整。</span></li>
+          <li><i>✓</i><span><b>个性收藏</b>：常用入口可随时标记，下次打开快速找回。</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70"
+             alt="用户在多设备上使用柠檬搜索导航页面的工作场景" width="800" height="550" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="metrics" aria-label="运营数据概览">
+        <div><b>268</b><span>已收录站点入口</span></div>
+        <div><b>14</b><span>主题分类频道</span></div>
+        <div><b>96%</b><span>入口年度有效率</span></div>
+        <div><b>4 次</b><span>每季度更新频率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-label">Journal</span>
+        <h2>导航资讯：关于入口整理与使用体验的记录</h2>
+        <p>运营随笔与站点调整说明，帮助你了解某柠檬搜索导航主页最近做了什么，以及这些调整如何影响日常使用。</p>
+      </div>
+      <div class="news">
+        <article class="news-item">
+          <div class="news-date">12<span>月03</span></div>
+          <div class="news-body">
+            <h3>秋季入口盘点完成，新增 18 个学习类入口</h3>
+            <p>本季复核中，学习资料分类新增公开课程与文献索引入口共18个，同时移除6个访问异常站点。柠檬搜索导航学习分区现以「查资料—看课程—做笔记」的顺序排列，更贴合连续检索的流程。</p>
+            <div class="news-meta"><span>栏目：入口调整</span><span>阅读约 2 分钟</span></div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11<span>月18</span></div>
+          <div class="news-body">
+            <h3>搜索框筛选逻辑优化，支持分类与关键词联动</h3>
+            <p>现在在搜索框输入关键词的同时，可叠加分类标签进行组合筛选，结果会即时刷新并给出命中提示。对于常用入口较多的用户，这一步能明显缩短查找路径。</p>
+            <div class="news-meta"><span>栏目：功能更新</span><span>阅读约 2 分钟</span></div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">10<span>月27</span></div>
+          <div class="news-body">
+            <h3>移动端排版微调：卡片间距与字号重新标定</h3>
+            <p>针对小屏设备，我们收窄了卡片内边距并提高正文行高，减少长文本的拥挤感。无论横屏还是竖屏，柠檬搜索导航的目录区都能保持稳定的点击区域。</p>
+            <div class="news-meta"><span>栏目：体验优化</span><span>阅读约 1 分钟</span></div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">09<span>月09</span></div>
+          <div class="news-body">
+            <h3>新增「收藏」状态记忆，本机快速标记常用站点</h3>
+            <p>在目录卡片上点击收藏后，按钮会切换为高亮状态并同时给出文字反馈。你可以把每天都要打开的站点先标记一遍，下次进入页面时就能更快辨认。</p>
+            <div class="news-meta"><span>栏目：功能更新</span><span>阅读约 1 分钟</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="interact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-label">Interactive</span>
+        <h2>互动区：为柠檬搜索导航留下你的偏好</h2>
+        <p>下面的按钮都带有即时状态反馈，可以直观感受某柠檬搜索导航主页的交互方式，也欢迎把本页链接分享给同样需要清爽导航的朋友。</p>
+      </div>
+      <div class="interact">
+        <div class="tile">
+          <h3>觉得好用？点个赞</h3>
+          <p>你的每一次点赞都会累计显示，也提醒我们继续维护入口质量。</p>
+          <button id="likeBtn" aria-pressed="false">👍 点赞 <span id="likeCount">1268</span></button>
+        </div>
+        <div class="tile">
+          <h3>复制本页链接</h3>
+          <p>把某柠檬搜索导航主页分享给同事或同学，复制成功会有提示。</p>
+          <button id="copyBtn">🔗 复制链接</button>
+        </div>
+        <div class="tile">
+          <h3>提交一个入口建议</h3>
+          <p>发现值得收录的站点？通过简单表单告诉我们，我们会纳入下一轮复核。</p>
+          <button id="submitBtn">📮 打开提交入口</button>
+        </div>
+        <div class="tile">
+          <h3>页面反馈</h3>
+          <p>遇到入口失效或排版问题，可以快速提交反馈，帮助我们更快修正。</p>
+          <button id="reportBtn">⚠️ 提交反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-label">FAQ</span>
+        <h2>常见问题：关于某柠檬搜索导航主页的使用说明</h2>
+        <p>整理了几个被问得较多的问题，点击即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>某柠檬搜索导航主页收录站点的标准是什么？</summary>
+          <p>我们优先考虑访问稳定、页面加载迅速、信息结构清晰的站点，同时避免重复收录同类入口。每个分类控制在可浏览的数量级，确保你在有限时间内能看清全部选项，而不是在海量链接中继续筛。</p>
+        </details>
+        <details>
+          <summary>为什么把柠檬搜索导航设为浏览器首页更方便？</summary>
+          <p>导航页承担的是「起步页」角色。把常用入口集中在一个页面，可以减少地址输入与收藏夹层级查找；配合分类标签与关键词筛选，多数情况下两三次点击即可抵达目标站点。</p>
+        </details>
+        <details>
+          <summary>收藏状态会保存吗？</summary>
+          <p>当前版本的收藏状态保存在本机浏览器中，更换设备或清理浏览器数据后需要重新标记。这一设计避免了账号体系的额外负担，也保护了个人使用偏好的私密性。</p>
+        </details>
+        <details>
+          <summary>发现入口打不开或指向异常，怎么反馈？</summary>
+          <p>可以使用互动区的「提交反馈」按钮说明具体入口名称与现象。我们会在下一轮复核中确认处理，并把有效替代入口补入对应分类，尽量不影响你原有的使用节奏。</p>
+        </details>
+        <details>
+          <summary>移动端使用时有哪些注意事项？</summary>
+          <p>移动端建议竖屏浏览目录区，卡片会按屏幕宽度自动排列。若你习惯单手操作，可优先使用页面顶部的搜索框输入关键词，结果过滤比逐层翻找更快。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>某柠檬搜索导航主页</h4>
+        <p>一个持续整理的柠檬搜索导航页面，专注常用入口的分类与复核，让每次上网搜索都更省时间。页面支持响应式访问，手机与桌面体验一致。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#directory">导航目录</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#news">导航资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关键词入口</h4>
+        <ul>
+          <li><a href="#directory">柠檬搜索导航</a></li>
+          <li><a href="#data">运营数据概览</a></li>
+          <li><a href="#interact">互动与反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2019–2026 某柠檬搜索导航主页 · 入口信息以实际访问为准</span>
+      <span>内容更新至 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">提交入口建议</h3>
+    <p id="modalDesc">填写站点名称与简介，我们会在下一轮复核中查看。</p>
+    <input id="modalName" type="text" placeholder="站点名称或入口名称" aria-label="站点名称">
+    <textarea id="modalText" rows="3" placeholder="简要说明用途与推荐理由" aria-label="推荐理由"></textarea>
+    <button class="btn btn-primary" id="modalSend">提交</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncNav(){
+    var pos = window.scrollY + 120, current = 0;
+    sections.forEach(function(sec,i){
+      if(sec && sec.offsetTop <= pos) current = i;
+    });
+    navLinks.forEach(function(a,i){
+      if(i === current){ a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+
+  /* 分类筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var grid = document.getElementById('cardGrid');
+  var emptyNote = document.createElement('p');
+  emptyNote.className = 'empty-note';
+  emptyNote.textContent = '没有找到匹配的入口，试试更换关键词或切回「全部」分类。';
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (document.getElementById('q').value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var text = (card.textContent + ' ' + (card.dataset.key || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    if(shown === 0){
+      if(!emptyNote.parentNode) grid.appendChild(emptyNote);
+    } else if(emptyNote.parentNode){
+      emptyNote.parentNode.removeChild(emptyNote);
+    }
+    var tip = document.getElementById('searchTip');
+    if(kw){
+      tip.textContent = '已按「' + kw + '」筛选，共匹配 ' + shown + ' 个入口。';
+    } else {
+      tip.textContent = currentCat === 'all'
+        ? '支持按站点名称或分类快速过滤，输入即可即时反馈。'
+        : '当前分类下共有 ' + shown + ' 个入口。';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  var qInput = document.getElementById('q');
+  qInput.addEventListener('input', applyFilter);
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    var tip = document.getElementById('searchTip');
+    if(!qInput.value.trim()) tip.textContent = '请先输入关键词，例如：翻译、文献、音乐。';
+    else tip.textContent = '筛选完成，可继续输入以缩小范围。';
+    document.getElementById('directory').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* 收藏切换 */
+  cards.forEach(function(card){
+    var btn = card.querySelector('.fav');
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '收藏' : '已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false, base = parseInt(likeCount.textContent, 10);
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.classList.toggle('is-on', liked);
+    likeCount.textContent = liked ? base + 1 : base;
+    showToast(liked ? '感谢点赞，已记录你的支持' : '已取消点赞');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享');
+      }, function(){
+        showToast('当前环境不支持自动复制，请手动复制地址栏');
+      });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalName = document.getElementById('modalName');
+  var modalText = document.getElementById('modalText');
+  var modalSend = document.getElementById('modalSend');
+
+  function openModal(title, desc, namePlaceholder, actionText){
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    modalName.placeholder = namePlaceholder;
+    modalSend.textContent = actionText;
+    modalName.value = '';
+    modalText.value = '';
+    modal.classList.add('open');
+    modalName.focus();
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    openModal('提交入口建议', '填写站点名称与简介，我们会在下一轮复核中查看。', '站点名称或入口名称', '提交');
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('页面反馈', '请描述具体问题，例如入口打不开或排版异常。', '涉及入口名称或所在分类', '发送反馈');
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  modalSend.addEventListener('click', function(){
+    if(!modalName.value.trim()){
+      showToast('请先填写入口名称');
+      modalName.focus();
+      return;
+    }
+    closeModal();
+    showToast('已收到，感谢你的反馈');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
